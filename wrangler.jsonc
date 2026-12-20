@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aphrodate-api",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-12-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "aphrodate-db",
+      "database_id": "REPLACE_WITH_EXISTING_D1_DATABASE_ID",
+      "migrations_dir": "worker/migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEMORY_FILES",
+      "bucket_name": "memory-files2"
+    }
+  ],
+  "vars": {
+    "APP_ORIGIN": "https://aphrodate.com",
+    "SESSION_TTL_SECONDS": "43200",
+    "MAX_IMAGE_BYTES": "12582912",
+    "MAX_AUDIO_BYTES": "31457280"
+  }
+}
